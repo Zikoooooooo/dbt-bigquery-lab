@@ -1,0 +1,23 @@
+sources:
+  - name: lab3
+    database: ib-grupa1-187202-187419-189625
+    schema: inzynieria_danych
+    tables:
+      - name: cars
+        identifier: cars
+        
+      - name: customers
+        identifier: customers
+
+      - name: employees
+        identifier: employees
+
+      - name: models
+        identifier: models
+
+      - name: test_drive
+        identifier: test_drive
+
+      - name: transactions
+        identifier: transactions
+
