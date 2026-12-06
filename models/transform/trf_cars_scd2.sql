@@ -36,8 +36,6 @@ version_bounds as (
 -- dodanie klucza zastępczego (ang. surrogate key) i flagi aktywnej wersji
 select
     md5(vinNumber_id || reference_date) as test_sk,
-    *,
-    valid_from,
-    valid_to,
+    * except (reference_date),
     case when valid_to is null then true else false end as is_active
 from version_bounds

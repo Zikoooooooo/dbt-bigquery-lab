@@ -22,14 +22,13 @@ last_version_per_day as (
 
 ),
 
--- dodanie kolumn valmodel_id_from i valmodel_id_to, typowych dla SCD typu 2
+-- dodanie kolumn valid_from i valid_to, typowych dla SCD typu 2
 version_bounds as (
 
     select
         *,
-        reference_date,
         reference_date as valid_from,
-        lead(reference_date) over (partition by model_id order by reference_date) - 1 as valmodel_id_to
+        lead(reference_date) over (partition by model_id order by reference_date) - 1 as valid_to
     from last_version_per_day
 
 )
@@ -37,8 +36,6 @@ version_bounds as (
 -- dodanie klucza zastępczego (ang. surrogate key) i flagi aktywnej wersji
 select
     md5(model_id || reference_date) as test_sk,
-    *,
-    valmodel_id_from,
-    valmodel_id_to,
-    case when valmodel_id_to is null then true else false end as is_active
+    * except (reference_date),
+    case when valid_to is null then true else false end as is_active
 from version_bounds
